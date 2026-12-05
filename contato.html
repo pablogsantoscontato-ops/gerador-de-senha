@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Contato</title>
+    <meta name="theme-color" content="#d71340" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/contato.css" />
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="sobre.html">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link">Info</span>
+                    </a>
+                    <a href="dicas.html">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link">Segurança</span>
+                    </a>
+                    <a href="historico.html">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link">Últimas</span>
+                    </a>
+                    <a href="contato.html" class="active">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link primary">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== FAIXA INFORMATIVA ===== -->
+    <div class="promo-banner">
+        <p>🔒 Suas senhas nascem e ficam no seu navegador — 100% local, zero servidores.</p>
+        <a href="sobre.html" class="promo-btn">Saiba mais</a>
+    </div>
+
+    <div class="container">
+
+        <div class="hero-section">
+            <div class="icon-big">📧</div>
+            <h1>Entre em Contato</h1>
+            <p>
+                Dúvidas, sugestões ou reportar problemas?
+                Estamos aqui para ajudar você!
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <div class="card" style="margin:0;">
+                <h2 style="margin-top:0;">📬 Contato</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="emoji">✉️</span>
+                        <div class="info">
+                            <span class="label">E-mail</span>
+                            <span class="value"><a href="mailto:suporte@passgen.com">suporte@passgen.com</a></span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="emoji">🐦</span>
+                        <div class="info">
+                            <span class="label">Twitter / X</span>
+                            <span class="value"><a href="#">@passgen</a></span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="emoji">💬</span>
+                        <div class="info">
+                            <span class="label">Discord</span>
+                            <span class="value"><a href="#">passgen.com/discord</a></span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="emoji">📱</span>
+                        <div class="info">
+                            <span class="label">Telegram</span>
+                            <span class="value"><a href="#">@passgen_bot</a></span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="emoji">📝</span>
+                        <div class="info">
+                            <span class="label">GitHub</span>
+                            <span class="value"><a href="#">github.com/passgen</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:16px; padding:14px; background:var(--accent-light); border-radius:12px; border:1px solid var(--border-color);">
+                    <span style="font-size:13px; color:var(--text-secondary);">
+                        ⏰ <strong>Horário de atendimento:</strong> Segunda a Sexta, 9h às 18h
+                    </span>
+                </div>
+
+                <div class="social-links" style="margin-top:16px;">
+                    <a href="#" class="social-link">🐦 Twitter</a>
+                    <a href="#" class="social-link">💬 Discord</a>
+                    <a href="#" class="social-link">📱 Telegram</a>
+                    <a href="#" class="social-link">📝 GitHub</a>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <div class="card" style="margin:0;">
+                <h2 style="margin-top:0;">✉️ Envie uma Mensagem</h2>
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Seu nome completo" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" placeholder="Assunto da mensagem" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" placeholder="Descreva sua dúvida ou sugestão..." required></textarea>
+                        <div class="hint">Mínimo 10 caracteres</div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        📤 Enviar Mensagem
+                    </button>
+                </form>
+
+                <div style="margin-top:14px; padding:12px; background:var(--bg-input); border-radius:12px; border:1px solid var(--border-color); text-align:center;">
+                    <span style="font-size:13px; color:var(--text-muted);">
+                        🔒 Suas informações são seguras. Não compartilhamos dados com terceiros.
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="icon" id="toastIcon">✅</span>
+        <span class="message" id="toastMessage">Enviado!</span>
+    </div>
+
+    <script src="assets/js/contato.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Sobre</title>
+    <meta name="theme-color" content="#d71340" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/sobre.css" />
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html" class="active">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link primary">Info</span>
+                    </a>
+                    <a href="dicas.html">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link">Segurança</span>
+                    </a>
+                    <a href="historico.html">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== FAIXA INFORMATIVA ===== -->
+    <div class="promo-banner">
+        <p>🔒 Suas senhas nascem e ficam no seu navegador — 100% local, zero servidores.</p>
+        <a href="sobre.html" class="promo-btn">Saiba mais</a>
+    </div>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <div class="hero-section">
+            <span class="icon-big">🚀</span>
+            <h1>PassGen · Gerador de Senhas</h1>
+            <p>
+                Uma ferramenta moderna, segura e totalmente local para criar
+                senhas fortes e proteger suas contas digitais.
+            </p>
+            <div class="badge-group">
+                <span class="badge">⚡ Versão 2.0</span>
+                <span class="badge">📅 2026</span>
+                <span class="badge">🔒 100% Offline</span>
+            </div>
+        </div>
+
+        <!-- ===== MISSÃO ===== -->
+        <div class="card">
+            <h2>🎯 Nossa Missão</h2>
+            <p>
+                O <strong>PassGen</strong> nasceu da necessidade de ter uma ferramenta
+                realmente <strong>segura</strong> e <strong>confiável</strong> para
+                gerar senhas. Em um mundo digital onde ataques cibernéticos são cada
+                vez mais sofisticados, acreditamos que todos merecem acesso a uma
+                ferramenta de qualidade para proteger suas informações.
+            </p>
+            <p>
+                Por isso, o PassGen roda <strong>inteiramente no seu navegador</strong> —
+                nenhuma senha é enviada para servidores, nenhum dado é armazenado na
+                nuvem. Sua privacidade é nossa prioridade número um.
+            </p>
+        </div>
+
+        <!-- ===== FUNCIONALIDADES ===== -->
+        <div class="card">
+            <h2>✨ Funcionalidades</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="icon">🔢</span>
+                    <h4>Comprimento Ajustável</h4>
+                    <p>De 4 a 64 caracteres, você escolhe o tamanho ideal para cada situação</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🔤</span>
+                    <h4>Conjuntos de Caracteres</h4>
+                    <p>Maiúsculas, minúsculas, números e símbolos — ative o que precisar</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🚫</span>
+                    <h4>Evitar Ambíguos</h4>
+                    <p>Remove caracteres confusos como O, 0, I, l, 1 para evitar erros</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📊</span>
+                    <h4>Métricas de Força</h4>
+                    <p>Entropia, combinações possíveis e classificação da força da senha</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📜</span>
+                    <h4>Histórico Local</h4>
+                    <p>Armazena até 15 senhas no navegador para acesso rápido</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📤</span>
+                    <h4>Exportação</h4>
+                    <p>Exporte suas senhas selecionadas em PDF ou TXT com um clique</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🌓</span>
+                    <h4>Tema Escuro/Claro</h4>
+                    <p>Interface adaptável com tema claro e escuro para seu conforto</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">📱</span>
+                    <h4>Design Responsivo</h4>
+                    <p>Funciona perfeitamente em desktop, tablet e dispositivos móveis</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🔒</span>
+                    <h4>100% Offline</h4>
+                    <p>Nenhum dado enviado para a internet — total privacidade e segurança</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TECNOLOGIAS ===== -->
+        <div class="card">
+            <h2>🛠️ Tecnologias Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <span class="icon">📄</span>
+                    <div class="name">HTML5</div>
+                    <div class="desc">Estrutura semântica e moderna</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎨</span>
+                    <div class="name">CSS3</div>
+                    <div class="desc">Design responsivo com variáveis</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">⚡</span>
+                    <div class="name">JavaScript</div>
+                    <div class="desc">Lógica e interatividade</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🔐</span>
+                    <div class="name">Crypto API</div>
+                    <div class="desc">Geração criptograficamente segura</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">💾</span>
+                    <div class="name">localStorage</div>
+                    <div class="desc">Persistência de dados local</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">📱</span>
+                    <div class="name">Mobile-first</div>
+                    <div class="desc">Design adaptado para todos</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎯</span>
+                    <div class="name">Inter Font</div>
+                    <div class="desc">Tipografia limpa e profissional</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">📄</span>
+                    <div class="name">jsPDF</div>
+                    <div class="desc">Exportação de PDF nativo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LINHA DO TEMPO ===== -->
+        <div class="card">
+            <h2>📅 Histórico de Versões</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="version">v2.0</span>
+                    <span class="date">— Junho 2026</span>
+                    <p>🎉 Interface totalmente reformulada, tema escuro/claro, exportação em PDF e TXT, página de exportação de chaves, sistema de seleção em massa, métricas de entropia e força</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="version">v1.5</span>
+                    <span class="date">— Maio 2026</span>
+                    <p>➕ Adicionado histórico local, opção de evitar caracteres ambíguos, melhorias na interface e correções de bugs</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="version">v1.0</span>
+                    <span class="date">— Abril 2026</span>
+                    <p>🚀 Lançamento inicial com geração de senhas, controle de comprimento e conjuntos de caracteres básicos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ESTATÍSTICAS ===== -->
+        <div class="card">
+            <h2>📈 Números do PassGen</h2>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="number">∞</div>
+                    <div class="label">Combinações possíveis</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">64</div>
+                    <div class="label">Caracteres máximos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15</div>
+                    <div class="label">Senhas no histórico</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Privacidade garantida</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CRÉDITOS ===== -->
+        <div class="card">
+            <h2>💜 Créditos</h2>
+            <div class="author-section">
+                <span class="avatar">👨‍💻</span>
+                <p style="font-size:18px; margin:0;">
+                    Desenvolvido por <strong>Pablo Gonçalves Santos</strong>
+                </p>
+                <p style="font-size:14px; color:var(--text-secondary); margin-top:4px;">
+                    Com a poderosa ajuda do <strong>DeepSeek</strong> 🧠
+                </p>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
+                    © 2026 PassGen • Todos os direitos reservados
+                </p>
+                <div class="tag-group">
+                    <span class="tag">📄 HTML5</span>
+                    <span class="tag">🎨 CSS3</span>
+                    <span class="tag">⚡ JavaScript</span>
+                    <span class="tag">🔐 Crypto API</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="assets/js/sobre.js"></script>
+
+</body>
+</html>
