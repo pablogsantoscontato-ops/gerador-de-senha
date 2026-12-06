@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PassGen - Sobre</title>
+    <title>PassGen - Sobre o estúdio</title>
     <meta name="theme-color" content="#d71340" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script src="assets/js/transicao.js"></script>
     <link rel="stylesheet" href="assets/css/sobre.css" />
 </head>
 <body>
@@ -71,210 +72,121 @@
     </div>
 
     <!-- ===== CONTAINER ===== -->
+    <div class="progress" id="progress"></div>
     <div class="container">
 
-        <!-- ===== HERO ===== -->
-        <div class="hero-section">
-            <span class="icon-big">🚀</span>
-            <h1>PassGen · Gerador de Senhas</h1>
-            <p>
-                Uma ferramenta moderna, segura e totalmente local para criar
-                senhas fortes e proteger suas contas digitais.
-            </p>
-            <div class="badge-group">
-                <span class="badge">⚡ Versão 2.0</span>
-                <span class="badge">📅 2026</span>
-                <span class="badge">🔒 100% Offline</span>
+        <section class="ag-hero" id="inicio">
+            <div class="ag-copy">
+                <span class="eyebrow">🛡️ Estúdio de segurança digital</span>
+                <h1>Criamos <span class="typed" id="typed"></span><i class="caret"></i></h1>
+                <p>O PassGen é um produto digital completo: gerador de senhas, histórico, exportação e dicas de segurança, tudo rodando no seu navegador, sem servidores.</p>
+                <div class="ag-actions">
+                    <a href="index.html" class="btn-ag">Gerar uma senha →</a>
+                    <button class="btn-ag ghost" id="openChat">💬 Conversar com o PassBot</button>
+                </div>
+                <div class="made-by">✨ Feito por <strong>Pablo Gonçalves Santos</strong> com <strong>Claude</strong> e <strong>DeepSeek</strong></div>
             </div>
-        </div>
-
-        <!-- ===== MISSÃO ===== -->
-        <div class="card">
-            <h2>🎯 Nossa Missão</h2>
-            <p>
-                O <strong>PassGen</strong> nasceu da necessidade de ter uma ferramenta
-                realmente <strong>segura</strong> e <strong>confiável</strong> para
-                gerar senhas. Em um mundo digital onde ataques cibernéticos são cada
-                vez mais sofisticados, acreditamos que todos merecem acesso a uma
-                ferramenta de qualidade para proteger suas informações.
-            </p>
-            <p>
-                Por isso, o PassGen roda <strong>inteiramente no seu navegador</strong> —
-                nenhuma senha é enviada para servidores, nenhum dado é armazenado na
-                nuvem. Sua privacidade é nossa prioridade número um.
-            </p>
-        </div>
-
-        <!-- ===== FUNCIONALIDADES ===== -->
-        <div class="card">
-            <h2>✨ Funcionalidades</h2>
-            <div class="features-grid">
-                <div class="feature-item">
-                    <span class="icon">🔢</span>
-                    <h4>Comprimento Ajustável</h4>
-                    <p>De 4 a 64 caracteres, você escolhe o tamanho ideal para cada situação</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">🔤</span>
-                    <h4>Conjuntos de Caracteres</h4>
-                    <p>Maiúsculas, minúsculas, números e símbolos — ative o que precisar</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">🚫</span>
-                    <h4>Evitar Ambíguos</h4>
-                    <p>Remove caracteres confusos como O, 0, I, l, 1 para evitar erros</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">📊</span>
-                    <h4>Métricas de Força</h4>
-                    <p>Entropia, combinações possíveis e classificação da força da senha</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">📜</span>
-                    <h4>Histórico Local</h4>
-                    <p>Armazena até 15 senhas no navegador para acesso rápido</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">📤</span>
-                    <h4>Exportação</h4>
-                    <p>Exporte suas senhas selecionadas em PDF ou TXT com um clique</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">🌓</span>
-                    <h4>Tema Escuro/Claro</h4>
-                    <p>Interface adaptável com tema claro e escuro para seu conforto</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">📱</span>
-                    <h4>Design Responsivo</h4>
-                    <p>Funciona perfeitamente em desktop, tablet e dispositivos móveis</p>
-                </div>
-                <div class="feature-item">
-                    <span class="icon">🔒</span>
-                    <h4>100% Offline</h4>
-                    <p>Nenhum dado enviado para a internet — total privacidade e segurança</p>
-                </div>
+            <div class="live-card" id="liveCard">
+                <div class="lc-top"><i></i><i></i><i></i><span>senha ao vivo</span></div>
+                <div class="lc-pass" id="lcPass">••••••••••••</div>
+                <div class="lc-bar"><b id="lcBar"></b></div>
+                <div class="lc-foot"><span>🛡️ Forte</span><button id="lcCopy">Copiar</button></div>
             </div>
-        </div>
+        </section>
 
-        <!-- ===== TECNOLOGIAS ===== -->
-        <div class="card">
-            <h2>🛠️ Tecnologias Utilizadas</h2>
-            <div class="tech-grid">
-                <div class="tech-item">
-                    <span class="icon">📄</span>
-                    <div class="name">HTML5</div>
-                    <div class="desc">Estrutura semântica e moderna</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">🎨</span>
-                    <div class="name">CSS3</div>
-                    <div class="desc">Design responsivo com variáveis</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">⚡</span>
-                    <div class="name">JavaScript</div>
-                    <div class="desc">Lógica e interatividade</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">🔐</span>
-                    <div class="name">Crypto API</div>
-                    <div class="desc">Geração criptograficamente segura</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">💾</span>
-                    <div class="name">localStorage</div>
-                    <div class="desc">Persistência de dados local</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">📱</span>
-                    <div class="name">Mobile-first</div>
-                    <div class="desc">Design adaptado para todos</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">🎯</span>
-                    <div class="name">Inter Font</div>
-                    <div class="desc">Tipografia limpa e profissional</div>
-                </div>
-                <div class="tech-item">
-                    <span class="icon">📄</span>
-                    <div class="name">jsPDF</div>
-                    <div class="desc">Exportação de PDF nativo</div>
-                </div>
+        <section class="stats-row ag-stats">
+            <div class="stat-box"><div class="number" data-to="6">0</div><div class="label">Páginas integradas</div></div>
+            <div class="stat-box"><div class="number" data-to="64">0</div><div class="label">Caracteres no máximo</div></div>
+            <div class="stat-box"><div class="number" data-to="0">0</div><div class="label">Servidores com suas senhas</div></div>
+            <div class="stat-box"><div class="number" data-to="2">0</div><div class="label">IAs como copilotos</div></div>
+        </section>
+
+        <section class="card rv" id="empresa">
+            <h2>🏢 Quem somos</h2>
+            <p>O <strong>PassGen</strong> nasceu da ideia de que segurança não precisa ser complicada nem invasiva. Tratamos o projeto como uma agência trata um produto: pesquisa, design, código, testes e lançamento, com cuidado em cada detalhe.</p>
+            <div class="tabs" id="aboutTabs"></div>
+            <div class="tab-panel" id="aboutPanel"></div>
+        </section>
+
+        <section class="card rv" id="entregas">
+            <h2>✨ O que entregamos</h2>
+            <div class="features-grid" id="featGrid"></div>
+        </section>
+
+        <section class="card rv demo" id="demo">
+            <h2>🧪 Teste na prática</h2>
+            <p>Mexa nos controles e veja a entropia, a força e uma estimativa de quanto tempo levaria para quebrar a senha.</p>
+            <div class="demo-pass"><span id="dPass"></span><button id="dNew" title="Gerar outra">⟳</button><button id="dCopy">Copiar</button></div>
+            <div class="meter"><b id="dBar"></b></div>
+            <div class="demo-info"><span id="dLabel">—</span><span id="dBits">—</span><span id="dTime">—</span></div>
+            <div class="demo-ctrl">
+                <label>Tamanho <strong id="dLen">16</strong><input type="range" id="dRange" min="4" max="64" value="16" /></label>
+                <label class="chk"><input type="checkbox" id="dUp" checked />ABC</label>
+                <label class="chk"><input type="checkbox" id="dLow" checked />abc</label>
+                <label class="chk"><input type="checkbox" id="dNum" checked />123</label>
+                <label class="chk"><input type="checkbox" id="dSym" checked />#$%</label>
             </div>
-        </div>
+        </section>
 
-        <!-- ===== LINHA DO TEMPO ===== -->
-        <div class="card">
-            <h2>📅 Histórico de Versões</h2>
+        <section class="card rv" id="processo">
+            <h2>🧭 Como construímos</h2>
+            <div class="steps" id="steps"></div>
+            <div class="step-panel" id="stepPanel"></div>
+            <div class="step-timer"><b id="stepTimer"></b></div>
+        </section>
+
+        <section class="card rv" id="time">
+            <h2>👥 Quem faz acontecer</h2>
+            <div class="team" id="team"></div>
+        </section>
+
+        <section class="card rv" id="stack">
+            <h2>🛠️ Tecnologias</h2>
+            <div class="tech-grid" id="techGrid"></div>
+            <p class="note">Privacidade: as senhas ficam apenas no seu navegador. Somente as fontes e a biblioteca de PDF são carregadas de CDNs públicos.</p>
+        </section>
+
+        <section class="card rv" id="versoes">
+            <h2>📅 Histórico de versões</h2>
             <div class="timeline">
-                <div class="timeline-item">
-                    <span class="version">v2.0</span>
-                    <span class="date">— Junho 2026</span>
-                    <p>🎉 Interface totalmente reformulada, tema escuro/claro, exportação em PDF e TXT, página de exportação de chaves, sistema de seleção em massa, métricas de entropia e força</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="version">v1.5</span>
-                    <span class="date">— Maio 2026</span>
-                    <p>➕ Adicionado histórico local, opção de evitar caracteres ambíguos, melhorias na interface e correções de bugs</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="version">v1.0</span>
-                    <span class="date">— Abril 2026</span>
-                    <p>🚀 Lançamento inicial com geração de senhas, controle de comprimento e conjuntos de caracteres básicos</p>
-                </div>
+                <div class="timeline-item"><span class="version">v2.0</span><span class="date">— Junho 2026</span><p>🎉 Interface reformulada, tema escuro/claro, exportação em PDF e TXT, seleção em massa e métricas de entropia.</p></div>
+                <div class="timeline-item"><span class="version">v1.5</span><span class="date">— Maio 2026</span><p>➕ Histórico local, opção de evitar caracteres ambíguos e correções.</p></div>
+                <div class="timeline-item"><span class="version">v1.0</span><span class="date">— Abril 2026</span><p>🚀 Lançamento com geração de senhas, comprimento e conjuntos básicos.</p></div>
             </div>
-        </div>
+        </section>
 
-        <!-- ===== ESTATÍSTICAS ===== -->
-        <div class="card">
-            <h2>📈 Números do PassGen</h2>
-            <div class="stats-row">
-                <div class="stat-box">
-                    <div class="number">∞</div>
-                    <div class="label">Combinações possíveis</div>
-                </div>
-                <div class="stat-box">
-                    <div class="number">64</div>
-                    <div class="label">Caracteres máximos</div>
-                </div>
-                <div class="stat-box">
-                    <div class="number">15</div>
-                    <div class="label">Senhas no histórico</div>
-                </div>
-                <div class="stat-box">
-                    <div class="number">100%</div>
-                    <div class="label">Privacidade garantida</div>
-                </div>
+        <section class="card rv" id="faq">
+            <h2>❓ Perguntas frequentes</h2>
+            <div id="faqList"></div>
+        </section>
+
+        <section class="cta rv">
+            <h2>Pronto para criar uma senha forte?</h2>
+            <p>Leva poucos segundos e nada sai do seu navegador.</p>
+            <div class="ag-actions">
+                <a href="index.html" class="btn-ag light">Abrir o gerador</a>
+                <a href="dicas.html" class="btn-ag ghost">Ver dicas</a>
+                <a href="contato.html" class="btn-ag ghost">Falar com a gente</a>
             </div>
-        </div>
+        </section>
 
-        <!-- ===== CRÉDITOS ===== -->
-        <div class="card">
-            <h2>💜 Créditos</h2>
-            <div class="author-section">
-                <span class="avatar">👨‍💻</span>
-                <p style="font-size:18px; margin:0;">
-                    Desenvolvido por <strong>Pablo Gonçalves Santos</strong>
-                </p>
-                <p style="font-size:14px; color:var(--text-secondary); margin-top:4px;">
-                    Com a poderosa ajuda do <strong>DeepSeek</strong> 🧠
-                </p>
-                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
-                    © 2026 PassGen • Todos os direitos reservados
-                </p>
-                <div class="tag-group">
-                    <span class="tag">📄 HTML5</span>
-                    <span class="tag">🎨 CSS3</span>
-                    <span class="tag">⚡ JavaScript</span>
-                    <span class="tag">🔐 Crypto API</span>
-                </div>
-            </div>
-        </div>
-
+        <p class="credits">Desenvolvido por <strong>Pablo Gonçalves Santos</strong> com a ajuda do <strong>Claude</strong> e do <strong>DeepSeek</strong> 🧠<br />© 2026 PassGen • Todos os direitos reservados</p>
     </div>
 
-    <!-- ===== SCRIPT ===== -->
+    <!-- ===== PASSBOT ===== -->
+    <div class="chat" id="chat">
+        <div class="chat-hint" id="chatHint"></div>
+        <div class="chat-panel" id="chatPanel" aria-live="polite">
+            <div class="chat-head"><span class="bot">🤖</span><div><strong>PassBot</strong><small>online · responde na hora</small></div><button id="chatClose" aria-label="Fechar">✕</button></div>
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <div class="chat-chips" id="chatChips"></div>
+            <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Pergunte algo..." autocomplete="off" /><button>➤</button></form>
+        </div>
+        <button class="chat-fab" id="chatFab" aria-label="Abrir chat">🤖<i></i></button>
+    </div>
+
+    <div class="toast" id="toast"><span class="icon">✅</span><span class="message" id="toastMsg"></span></div>
+
     <script src="assets/js/sobre.js"></script>
 
 </body>
