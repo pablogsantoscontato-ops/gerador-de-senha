@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Histórico</title>
+    <meta name="theme-color" content="#d71340" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/historico.css" />
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link">Info</span>
+                    </a>
+                    <a href="dicas.html">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link">Segurança</span>
+                    </a>
+                    <a href="historico.html" class="active">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link primary">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== FAIXA INFORMATIVA ===== -->
+    <div class="promo-banner">
+        <p>🔒 Suas senhas nascem e ficam no seu navegador — 100% local, zero servidores.</p>
+        <a href="sobre.html" class="promo-btn">Saiba mais</a>
+    </div>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero-section">
+            <span class="icon-big">📜</span>
+            <h1>Histórico de Senhas</h1>
+            <p>
+                Suas últimas 20 senhas geradas. Selecione, visualize e exporte suas chaves.
+            </p>
+            <div class="badge">
+                🔒 Nenhum dado é enviado para servidores
+            </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <h2 style="margin:0;">📋 Lista de Senhas</h2>
+                <span id="countDisplay" style="font-size:14px; color:var(--text-secondary); font-weight:600;">0 senhas</span>
+            </div>
+
+            <!-- STATUS -->
+            <div class="export-status" id="exportStatus">
+                <div class="status-item">
+                    <span class="num" id="totalSenhas">0</span>
+                    <span class="label">Total de Senhas</span>
+                </div>
+                <div class="status-item">
+                    <span class="num" id="selecionadasNum">0</span>
+                    <span class="label">Selecionadas</span>
+                </div>
+                <div class="status-item">
+                    <span class="num" id="naoSelecionadasNum">0</span>
+                    <span class="label">Não Selecionadas</span>
+                </div>
+            </div>
+
+            <div id="historyContainer">
+                <div class="empty-state" id="emptyState">
+                    <span class="icon">📭</span>
+                    <h3>Nenhuma senha no histórico</h3>
+                    <p style="color:var(--text-secondary); font-size:14px;">
+                        Gere senhas na página principal e elas aparecerão aqui.
+                    </p>
+                </div>
+                <div class="history-grid" id="historyGrid"></div>
+            </div>
+
+            <!-- ACTION BAR -->
+            <div class="action-bar">
+                <button class="btn btn-toggle" id="toggleSelectBtn">
+                    <span class="icon" id="toggleIcon">✅</span>
+                    <span id="toggleLabel">Selecionar todas</span>
+                </button>
+
+                <span class="separator"></span>
+
+                <span class="select-info" id="selectInfo">
+                    <span class="count" id="selectCount">0</span>
+                    <span class="label-text">selecionada(s)</span>
+                </span>
+
+                <span class="separator"></span>
+
+                <button class="btn btn-danger" id="deleteSelectedBtn">🗑️ Excluir</button>
+                <button class="btn btn-danger" id="clearBtn">🧹 Limpar tudo</button>
+
+                <span class="separator"></span>
+
+                <button class="btn btn-ver" id="verBtn">👁️ Ver todas</button>
+
+                <span class="separator"></span>
+
+                <button class="btn btn-pdf" id="exportPdfBtn">📄 PDF</button>
+                <button class="btn btn-txt" id="exportTxtBtn">📃 TXT</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL VISUAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>👁️ Todas as Senhas</h2>
+                <button class="close-btn" id="modalCloseBtn">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCloseFooter">Fechar</button>
+                <button class="btn btn-primary" id="modalCopyAll">📋 Copiar todas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRMATION MODAL ===== -->
+    <div class="confirm-modal-overlay" id="confirmModalOverlay">
+        <div class="confirm-modal-box">
+            <div class="modal-icon" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">Confirmação</h3>
+            <p id="confirmMessage">Tem certeza que deseja continuar?</p>
+            <div class="modal-actions">
+                <button id="confirmCancelBtn">Cancelar</button>
+                <button id="confirmOkBtn" class="primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span class="icon" id="toastIcon">✅</span>
+        <span class="message" id="toastMessage">Copiado!</span>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="assets/js/passgen-core.js"></script>
+    <script src="assets/js/historico.js"></script>
+
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen - Dicas de Segurança</title>
+    <meta name="theme-color" content="#d71340" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/dicas.css" />
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link">Info</span>
+                    </a>
+                    <a href="dicas.html" class="active">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link primary">Segurança</span>
+                    </a>
+                    <a href="historico.html">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== FAIXA INFORMATIVA ===== -->
+    <div class="promo-banner">
+        <p>🔒 Suas senhas nascem e ficam no seu navegador — 100% local, zero servidores.</p>
+        <a href="sobre.html" class="promo-btn">Saiba mais</a>
+    </div>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <div class="hero-section">
+            <span class="icon-big">💡</span>
+            <h1>Dicas de Segurança</h1>
+            <p>
+                Boas práticas para criar e gerenciar senhas seguras.
+                Proteja suas contas contra ataques e invasões.
+            </p>
+            <div class="badge-group">
+                <span class="badge">🛡️ Proteja-se</span>
+                <span class="badge">🔐 Senhas Fortes</span>
+                <span class="badge">🚀 Dicas Práticas</span>
+            </div>
+        </div>
+
+        <!-- ===== GUIA COMPLETO ===== -->
+        <div class="card">
+            <h2>🔑 Guia Completo de Senhas</h2>
+            <div class="dicas-grid">
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">📏</span>
+                        <h3>Comprimento é tudo</h3>
+                    </div>
+                    <p>Senhas com <strong>16 caracteres ou mais</strong> são exponencialmente mais difíceis de quebrar. Cada caractere adicionado aumenta drasticamente o tempo necessário para um ataque de força bruta.</p>
+                    <span class="badge-dica importante">IMPORTANTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🔣</span>
+                        <h3>Variedade de caracteres</h3>
+                    </div>
+                    <p>Use <strong>maiúsculas, minúsculas, números e símbolos</strong>. Quanto maior a variedade, maior a entropia e mais segura sua senha se torna.</p>
+                    <span class="badge-dica recomendado">RECOMENDADO</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🚫</span>
+                        <h3>Evite informações pessoais</h3>
+                    </div>
+                    <p>Nunca use <strong>nomes, datas de nascimento, CPF, telefones</strong> ou qualquer informação que possa ser facilmente descoberta sobre você.</p>
+                    <span class="badge-dica urgente">URGENTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🔄</span>
+                        <h3>Senhas únicas por serviço</h3>
+                    </div>
+                    <p>Cada serviço deve ter <strong>uma senha diferente</strong>. Se um site for comprometido, suas outras contas permanecem seguras.</p>
+                    <span class="badge-dica importante">IMPORTANTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">📱</span>
+                        <h3>Use um gerenciador de senhas</h3>
+                    </div>
+                    <p>Ferramentas como <strong>Bitwarden, 1Password ou Dashlane</strong> geram e armazenam senhas seguras com criptografia forte.</p>
+                    <span class="badge-dica recomendado">RECOMENDADO</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">🛡️</span>
+                        <h3>Autenticação de dois fatores (2FA)</h3>
+                    </div>
+                    <p>Ative a <strong>2FA</strong> sempre que possível. Mesmo que sua senha seja descoberta, o segundo fator impede o acesso não autorizado.</p>
+                    <span class="badge-dica urgente">URGENTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">⏰</span>
+                        <h3>Troque senhas regularmente</h3>
+                    </div>
+                    <p>Altere suas senhas <strong>a cada 3-6 meses</strong>, especialmente em serviços importantes como e-mail, bancos e redes sociais.</p>
+                    <span class="badge-dica importante">IMPORTANTE</span>
+                </div>
+
+                <div class="dica-card">
+                    <div class="header">
+                        <span class="emoji">⚠️</span>
+                        <h3>Não compartilhe senhas</h3>
+                    </div>
+                    <p>Nunca compartilhe suas senhas por <strong>e-mail, mensagem ou telefone</strong>. Use ferramentas seguras como cofres compartilhados se necessário.</p>
+                    <span class="badge-dica urgente">URGENTE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ESTATÍSTICAS ===== -->
+        <div class="card">
+            <h2>📊 Números da Segurança</h2>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="number">∞</div>
+                    <div class="label">Combinações possíveis</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15</div>
+                    <div class="label">Minutos para quebrar senha fraca</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2.000</div>
+                    <div class="label">Anos para quebrar senha forte</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Proteção com 2FA + senha forte</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CHECKLIST ===== -->
+        <div class="card">
+            <h2>✅ Checklist de Segurança</h2>
+            <div class="checklist">
+                <div class="checklist-item done">
+                    <span class="icon">✅</span>
+                    Senha com 16+ caracteres
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Maiúsculas e minúsculas
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Números e símbolos
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Senha única por serviço
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    2FA ativada
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Gerenciador de senhas
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Troca regular de senhas
+                </div>
+                <div class="checklist-item">
+                    <span class="icon">⬜</span>
+                    Verificação de vazamentos
+                </div>
+            </div>
+            <p style="margin-top:14px; font-size:13px; color:var(--text-muted);">
+                💡 <strong>Dica:</strong> Use o PassGen para criar senhas que atendam a todos os critérios acima!
+            </p>
+        </div>
+
+        <!-- ===== VAZAMENTOS ===== -->
+        <div class="card">
+            <h2>🔍 Como testar se sua senha foi vazada</h2>
+            <p>
+                Use serviços como <strong>Have I Been Pwned</strong> (haveibeenpwned.com)
+                para verificar se suas senhas ou e-mails foram expostos em vazamentos de dados.
+                Mantenha-se informado e troque senhas comprometidas imediatamente.
+            </p>
+            <div style="margin-top:16px; padding:18px 20px; background:var(--bg-input); border-radius:12px; border:1px solid var(--border-color);">
+                <span style="font-size:14px; color:var(--text-secondary);">
+                    🔐 <strong>Lembre-se:</strong> Sua segurança digital começa com uma boa senha.
+                    O PassGen está aqui para ajudar você a criar as melhores senhas possíveis!
+                </span>
+            </div>
+        </div>
+
+        <!-- ===== CRÉDITOS ===== -->
+        <div class="card">
+            <h2>💜 Dica Extra</h2>
+            <div style="text-align:center; padding:16px; background:var(--accent-light); border-radius:14px; border:1px solid var(--border-color);">
+                <p style="font-size:15px; margin:0; color:var(--text-primary);">
+                    🚀 <strong>Combine</strong> todas essas dicas com o <strong>PassGen</strong>
+                    e tenha senhas <strong>impossíveis de quebrar</strong>!
+                </p>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">
+                    Gerado por <strong style="color:var(--accent);">Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="assets/js/dicas.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassGen · Gerador de Senhas Fortes</title>
+    <meta name="theme-color" content="#d71340" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/index.css" />
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="logo">
+            Pass<span>Gen</span>
+            <span class="version">v2.0</span>
+        </a>
+
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Escuro</span>
+            </button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">
+                    📚 Navegar
+                    <span class="arrow" id="arrowIcon">▾</span>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <div class="dropdown-header">
+                        <span>📖 Navegue pelas páginas</span>
+                        <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                    </div>
+                    <a href="index.html" class="active">
+                        <span class="emoji">🔐</span> Gerador
+                        <span class="badge-link primary">Principal</span>
+                    </a>
+                    <a href="exportarkeys.html">
+                        <span class="emoji">📤</span> Exportar Chaves
+                        <span class="badge-link">Seleção</span>
+                    </a>
+                    <a href="sobre.html">
+                        <span class="emoji">ℹ️</span> Sobre
+                        <span class="badge-link">Info</span>
+                    </a>
+                    <a href="dicas.html">
+                        <span class="emoji">💡</span> Dicas
+                        <span class="badge-link">Segurança</span>
+                    </a>
+                    <a href="historico.html">
+                        <span class="emoji">📜</span> Histórico
+                        <span class="badge-link">Últimas</span>
+                    </a>
+                    <a href="contato.html">
+                        <span class="emoji">📧</span> Contato
+                        <span class="badge-link">Suporte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== FAIXA INFORMATIVA ===== -->
+    <div class="promo-banner">
+        <p>🔒 Suas senhas nascem e ficam no seu navegador — 100% local, zero servidores.</p>
+        <a href="sobre.html" class="promo-btn">Saiba mais</a>
+    </div>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== WELCOME BANNER ===== -->
+        <div class="welcome-banner">
+            <div class="greeting">🔐 Bem-vindo ao</div>
+            <h1>PassGen - Gerador de Senhas Fortes</h1>
+            <p>Crie senhas seguras e personalizáveis com máxima proteção contra ataques.</p>
+            <div class="badge-group">
+                <span class="badge">🛡️ 256 bits de entropia</span>
+                <span class="badge">⚡ Geração instantânea</span>
+                <span class="badge">🔒 100% local</span>
+            </div>
+            <div style="margin-top:12px;">
+                <span class="author-credit">
+                    Feito por <strong>Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
+                </span>
+            </div>
+        </div>
+
+        <!-- ===== GERADOR PRINCIPAL ===== -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🔐 Gerar Senha</h2>
+                <button class="action" id="generateBtn">🔄 Gerar nova</button>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- ===== PASSWORD DISPLAY ===== -->
+            <!-- ============================================================ -->
+            <div class="password-section">
+                <div class="password-header">
+                    <div class="label-group">
+                        <span class="icon">🔑</span>
+                        <span class="label">Sua senha</span>
+                    </div>
+                    <span class="badge-strength" id="strengthBadge">
+                        <span class="dot" id="strengthDot" style="background:#9ca3af;"></span>
+                        <span id="strengthLabel">Aguardando</span>
+                    </span>
+                </div>
+
+                <div class="password-body">
+                    <div class="password-input-wrapper">
+                        <input
+                            type="text"
+                            class="password-text placeholder"
+                            id="passwordOutput"
+                            readonly
+                            value="Clique em Gerar"
+                        />
+                    </div>
+                    <div class="password-actions">
+                        <button id="refreshBtn" title="Gerar nova senha">
+                            🔄 <span class="btn-label">Gerar</span>
+                        </button>
+                        <button class="copy-btn" id="copyBtn" title="Copiar senha">
+                            📋 <span class="btn-label">Copiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="strength-bar">
+                    <div class="fill" id="strengthFill" style="width:0%;"></div>
+                </div>
+
+                <div class="password-footer">
+                    <div class="info-group">
+                        <span class="info-item">
+                            📏 <span class="num" id="displayLength">0</span> caracteres
+                        </span>
+                        <span class="info-item">
+                            🔢 <span class="num" id="displayEntropy">0</span> bits
+                        </span>
+                        <span class="info-item">
+                            💪 <span id="displayStrength">--</span>
+                        </span>
+                    </div>
+                    <span class="regenerate-hint">
+                        ⌨️ <kbd>Ctrl</kbd> + <kbd>G</kbd> para gerar
+                    </span>
+                </div>
+            </div>
+
+            <!-- ===== CONTROLES ===== -->
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>
+                        📏 Comprimento
+                        <span class="control-value" id="lengthDisplay">16</span>
+                    </label>
+                    <input type="range" id="lengthSlider" min="4" max="64" value="16" />
+                    <div class="control-range-labels">
+                        <span>4</span>
+                        <span>64</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        🔢 Quantidade
+                        <span class="control-value" id="countDisplay">1</span>
+                    </label>
+                    <input type="range" id="countSlider" min="1" max="15" value="1" />
+                    <div class="control-range-labels">
+                        <span>1</span>
+                        <span>15</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== CHECKBOXES ===== -->
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="chkUppercase" checked />
+                    <span class="emoji">🔤</span> Maiúsculas
+                    <span class="hint">A-Z</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="chkLowercase" checked />
+                    <span class="emoji">🔡</span> Minúsculas
+                    <span class="hint">a-z</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="chkNumbers" checked />
+                    <span class="emoji">🔢</span> Números
+                    <span class="hint">0-9</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="chkSymbols" checked />
+                    <span class="emoji">🔣</span> Símbolos
+                    <span class="hint">!@#$%^&*</span>
+                </label>
+                <label class="full-width">
+                    <input type="checkbox" id="chkAmbiguous" />
+                    <span class="emoji">🚫</span> Evitar caracteres ambíguos
+                    <span class="hint">excluir O,0,I,l,1</span>
+                </label>
+            </div>
+
+            <!-- ===== BOTÕES: GERAR E EXPORTAR ===== -->
+            <div class="btn-group-actions">
+                <button class="generate-btn" id="generateMainBtn">
+                    <span>⚡</span> Gerar Senha(s)
+                </button>
+                <button class="export-btn" id="exportBtn">
+                    <span>📤</span> Ir para Exportar Chaves
+                </button>
+            </div>
+
+            <!-- ===== STATS ===== -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-item">
+                    <div class="value" id="statEntropy">--</div>
+                    <div class="label">🛡️ Entropia (bits)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="statChars">--</div>
+                    <div class="label">📏 Caracteres</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="statPossibilities">--</div>
+                    <div class="label">🔢 Combinações</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="statStrength">--</div>
+                    <div class="label">💪 Força</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BOTTOM GRID ===== -->
+        <div class="bottom-grid">
+
+            <!-- HISTÓRICO (INDEX - TEMPORÁRIO) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📜 Últimas Geradas</h2>
+                    <button class="action" id="clearHistoryBtn">Limpar</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">
+                        <span class="icon">📭</span>
+                        Nenhuma senha gerada ainda
+                    </div>
+                </div>
+            </div>
+
+            <!-- DICAS -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>💡 Dicas Rápidas</h2>
+                    <a href="dicas.html" class="action">Ver todas →</a>
+                </div>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <span class="emoji">🔑</span>
+                        Use 16+ caracteres
+                    </div>
+                    <div class="tip-item">
+                        <span class="emoji">🔄</span>
+                        Não reutilize senhas
+                    </div>
+                    <div class="tip-item">
+                        <span class="emoji">🔐</span>
+                        Ative 2FA
+                    </div>
+                    <div class="tip-item">
+                        <span class="emoji">📱</span>
+                        Use gerenciador
+                    </div>
+                    <div class="tip-item">
+                        <span class="emoji">⚠️</span>
+                        Evite dados pessoais
+                    </div>
+                    <div class="tip-item">
+                        <span class="emoji">🔄</span>
+                        Troque regularmente
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span class="icon" id="toastIcon">✅</span>
+        <span class="message" id="toastMessage">Copiado!</span>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="assets/js/passgen-core.js"></script>
+    <script src="assets/js/index.js"></script>
+
+</body>
+</html>
